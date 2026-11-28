@@ -49,8 +49,11 @@ rfa-tsp-plot-trials = "rfa_tsp.cli_plot_trials:main"
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
 
+[tool.pyrefly]
+preset = "strict"
+
 [tool.pyright]
-typeCheckingMode = "standard"
+typeCheckingMode = "strict"
 
 [tool.ruff]
 line-length = 120
