@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import logging
 from pathlib import Path
+from typing import override
 
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
@@ -150,6 +151,7 @@ class RendererMatplotlib(Renderer):
             title += f"  |  Cost: {step.cost}"
         ax.set_title(title, fontsize=11, fontweight="bold")
 
+    @override
     def wait_until_closed(self) -> None:
         if not self.history:
             logger.warning("No steps recorded; skipping visualization.")

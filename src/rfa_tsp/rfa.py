@@ -9,6 +9,7 @@ import heapq
 import random
 from collections.abc import Callable
 from math import ceil, floor, sqrt
+from typing import override
 
 from .common import CoordinateNode, RFANode
 from .ui import Renderer
@@ -155,6 +156,7 @@ class FoldingStrategy:
 
 
 class FoldingStrategyBreadthFirst(FoldingStrategy):
+    @override
     def fold(
         self, nodes: list[CoordinateNode], ceil_2d: bool, renderer: Renderer | None
     ) -> list[CoordinateNode | RFANode]:
@@ -200,6 +202,7 @@ class FoldingStrategyBreadthFirstMutualNearestNeighbor(FoldingStrategy):
     Chains are seeded breadth-first (lowest depth first) to keep the fold tree balanced.
     """
 
+    @override
     def fold(
         self, nodes: list[CoordinateNode], ceil_2d: bool, renderer: Renderer | None
     ) -> list[CoordinateNode | RFANode]:
@@ -269,6 +272,7 @@ class FoldingStrategyRandomWithNearestNeighbor(FoldingStrategy):
     using a dynamic 2D spatial hash grid for fast lookup.
     """
 
+    @override
     def fold(
         self, nodes: list[CoordinateNode], ceil_2d: bool, renderer: Renderer | None
     ) -> list[CoordinateNode | RFANode]:
@@ -312,6 +316,7 @@ class FoldingStrategyOutsideIn(FoldingStrategy):
     accelerated with SpatialGrid and a max-heap for furthest-node selection.
     """
 
+    @override
     def fold(
         self, nodes: list[CoordinateNode], ceil_2d: bool, renderer: Renderer | None
     ) -> list[CoordinateNode | RFANode]:
@@ -389,6 +394,7 @@ class UnfoldingStrategyBreadthFirst(UnfoldingStrategy):
     def __init__(self):
         self.enable_local_2opt = False
 
+    @override
     def unfold(
         self, nodes_to_unfold: list[RFANode | CoordinateNode], ceil_2d: bool, renderer: Renderer | None
     ) -> list[CoordinateNode]:
