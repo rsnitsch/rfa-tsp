@@ -51,8 +51,10 @@ build-backend = "uv_build"
 
 [tool.pyrefly]
 preset = "strict"
+python-version = 3.12
 
 [tool.pyright]
+pythonVersion = "3.12"
 typeCheckingMode = "strict"
 
 [tool.ruff]
