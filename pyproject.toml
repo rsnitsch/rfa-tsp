@@ -53,10 +53,6 @@ build-backend = "uv_build"
 preset = "strict"
 python-version = "3.12"
 
-[tool.pyright]
-pythonVersion = "3.12"
-typeCheckingMode = "strict"
-
 [tool.ruff]
 line-length = 120
 
