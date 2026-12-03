@@ -401,7 +401,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         write_trials_json(save_path, meta, trial_records)
                         last_save = time.perf_counter()
         except KeyboardInterrupt:
-            logger.info("Interrupted after %d/%d trials.", completed, args.trials)
+            logger.warning("Interrupted after %d/%d trials.", completed, args.trials)
 
         if best_cost is None:
             logger.warning("No trials completed.")

@@ -11,6 +11,7 @@ authors = [
 dependencies = [
     "matplotlib>=3.11.2",
     "numpy>=2.4",
+    "rich>=15.0.0",
     "rtree>=1.4",
     "scipy>=1.17",
     "shapely>=2.2",

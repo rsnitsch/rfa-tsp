@@ -350,7 +350,7 @@ def run_benchmark(
                 time.sleep(cooldown)
 
     except KeyboardInterrupt:
-        logger.info("KeyboardInterrupt received, stopping benchmark.")
+        logger.warning("KeyboardInterrupt received, stopping benchmark.")
 
     if not rows:
         logger.warning("No benchmark results to display.")

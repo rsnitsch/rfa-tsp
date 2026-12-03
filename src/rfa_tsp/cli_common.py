@@ -7,7 +7,11 @@ Copyright (c) 2010-2026 Robert Nitsch
 
 import argparse
 import logging
+import typing
 from datetime import datetime
+
+from rich.highlighter import ReprHighlighter
+from rich.logging import RichHandler
 
 from . import __version__
 from .rfa import (
@@ -54,17 +58,22 @@ def non_negative_float(value: str) -> float:
     return parsed
 
 
+class BenchmarkHighlighter(ReprHighlighter):
+    """Extends ReprHighlighter to properly highlight floats with units (e.g. 0.04142s, 91.992µs)."""
+
+    highlights: typing.ClassVar = [
+        r"(?P<number>(?<!\w)[+-]?\d+\.\d+(?:[eE][+-]?\d+)?(?:s|ms|µs|ns|%)?)",
+        *ReprHighlighter.highlights,
+    ]
+
+
 def setup_logging(verbose: bool) -> None:
     """Configure root logging and emit version and timestamp."""
-    if verbose:
-        log_format = "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
-    else:
-        log_format = "%(levelname)-8s | %(message)s"
-
     logging.basicConfig(
-        format=log_format,
-        datefmt="%H:%M:%S",
         level=logging.DEBUG if verbose else logging.INFO,
+        format="%(message)s",
+        datefmt="%H:%M:%S",
+        handlers=[RichHandler(rich_tracebacks=True, show_path=verbose, highlighter=BenchmarkHighlighter())],
     )
 
     logger.info("rfa-tsp version:    %s", __version__)
