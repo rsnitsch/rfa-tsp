@@ -40,6 +40,9 @@ dev = [
     "types-tabulate>=0.10.0.20261006",
     "types-tqdm>=4.70.0.20261122",
 ]
+audit = [
+    "pip-audit>=2.10.1",
+]
 
 [project.scripts]
 rfa-tsp = "rfa_tsp.cli:main"
@@ -59,3 +62,8 @@ line-length = 120
 
 [tool.ruff.lint]
 ignore = ["UP031"]
+
+[tool.uv]
+exclude-newer = "3d"
+no-build = true
+prerelease = "disallow"
